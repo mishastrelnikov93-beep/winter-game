@@ -347,8 +347,8 @@ const hintText = document.getElementById('hintText');
 let curQ = null, curOrder = [], locked = false;
 
 document.querySelectorAll('.obj[data-q]').forEach(el => {
+  const idx = +el.dataset.q;
   el.addEventListener('click', () => {
-    const idx = +el.dataset.q;
     if (state.answered[QUESTIONS[idx].obj]) { toast(DONE_TOASTS[Math.floor(Math.random() * DONE_TOASTS.length)]); return; }
     openQuestion(idx);
   });
